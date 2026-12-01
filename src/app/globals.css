@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Vision Core Palette: Midnight Navy + Crimson Core + Amber Intelligence */
+  --core-void: #04060A;
+  --core-navy: #070B16;
+  --core-card: rgba(9, 14, 26, 0.85);
+  --core-card-border: rgba(30, 48, 77, 0.65);
+  --core-card-hover: rgba(14, 22, 41, 0.95);
+
+  /* Primary Energy: Crimson / Scarlet / Deep Red */
+  --core-crimson: #E11D48;
+  --core-crimson-bright: #FF2E63;
+  --core-crimson-deep: #BE123C;
+  --core-wine: #881337;
+  --core-crimson-border: rgba(225, 29, 72, 0.35);
+  --core-crimson-glow: rgba(225, 29, 72, 0.28);
+
+  /* Secondary Energy: Amber / Gold / Orange */
+  --core-amber: #F59E0B;
+  --core-gold: #FBBF24;
+  --core-amber-deep: #D97706;
+  --core-amber-border: rgba(245, 158, 11, 0.35);
+  --core-amber-glow: rgba(245, 158, 11, 0.24);
+
+  /* Controlled Accents */
+  --core-cyan: #06B6D4;
+  --core-cyan-glow: rgba(6, 182, 212, 0.2);
+  --core-emerald: #10B981;
+  --core-emerald-glow: rgba(16, 185, 129, 0.2);
+
+  /* Legacy references for backward compatibility */
+  --vision-void: #04060A;
+  --vision-card: rgba(9, 14, 26, 0.85);
+  --vision-card-border: rgba(30, 48, 77, 0.65);
+  --vision-crimson: #E11D48;
+  --vision-amber: #F59E0B;
+  --vision-emerald: #10B981;
+}
+
+body {
+  background-color: var(--core-void);
+  background-image: 
+    radial-gradient(ellipse 90% 60% at 50% -15%, rgba(225, 29, 72, 0.08), transparent 70%),
+    radial-gradient(ellipse 70% 45% at 85% 15%, rgba(245, 158, 11, 0.06), transparent 60%),
+    radial-gradient(ellipse 80% 50% at 15% 90%, rgba(136, 19, 55, 0.09), transparent 70%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  color: #E2E8F0;
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom Cybernetic Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(4, 6, 10, 0.85);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(225, 29, 72, 0.35);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.6);
+}
+
+/* Animations */
+@keyframes core-pulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 16px rgba(225, 29, 72, 0.55)) drop-shadow(0 0 32px rgba(245, 158, 11, 0.3));
+  }
+  50% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 26px rgba(225, 29, 72, 0.85)) drop-shadow(0 0 48px rgba(245, 158, 11, 0.45));
+  }
+}
+
+@keyframes core-orbit {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes core-scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(1000%); }
+}
+
+@keyframes wave-bounce {
+  0%, 100% { height: 4px; opacity: 0.35; }
+  50% { height: 24px; opacity: 1; }
+}
+
+@keyframes data-flow {
+  0% { stroke-dashoffset: 40; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.animate-core-pulse {
+  animation: core-pulse 3.5s ease-in-out infinite;
+}
+
+.animate-core-orbit {
+  animation: core-orbit 18s linear infinite;
+}
+
+.animate-core-orbit-reverse {
+  animation: core-orbit 26s linear infinite reverse;
+}
+
+.animate-core-orbit-fast {
+  animation: core-orbit 8s linear infinite;
+}
+
+@keyframes orbital-tilt {
+  0% { transform: perspective(800px) rotateX(68deg) rotateZ(0deg); }
+  100% { transform: perspective(800px) rotateX(68deg) rotateZ(360deg); }
+}
+
+@keyframes orbital-tilt-reverse {
+  0% { transform: perspective(800px) rotateX(68deg) rotateZ(360deg); }
+  100% { transform: perspective(800px) rotateX(68deg) rotateZ(0deg); }
+}
+
+@keyframes pedestal-pulse {
+  0%, 100% { transform: scaleX(1) scaleY(0.4); opacity: 0.6; }
+  50% { transform: scaleX(1.1) scaleY(0.45); opacity: 0.95; }
+}
+
+@keyframes isometric-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-orbital-tilt {
+  animation: orbital-tilt 20s linear infinite;
+}
+
+.animate-orbital-tilt-reverse {
+  animation: orbital-tilt-reverse 28s linear infinite;
+}
+
+.animate-pedestal {
+  animation: pedestal-pulse 4s ease-in-out infinite;
+}
+
+.animate-isometric-float {
+  animation: isometric-float 5s ease-in-out infinite;
+}
+
+/* Backward compatibility keyframe aliases */
+.animate-mind-stone {
+  animation: core-pulse 3s ease-in-out infinite;
+}
+.animate-neural-orbit {
+  animation: core-orbit 16s linear infinite;
+}
+.animate-neural-orbit-reverse {
+  animation: core-orbit 22s linear infinite reverse;
+}
+
+/* Glass & HUD Panels */
+.core-glass {
+  background: rgba(9, 14, 26, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(40, 60, 95, 0.4);
+}
+
+.core-glass-crimson {
+  background: rgba(14, 10, 20, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(225, 29, 72, 0.35);
+  box-shadow: 0 0 24px rgba(225, 29, 72, 0.12), inset 0 0 12px rgba(225, 29, 72, 0.04);
+}
+
+.core-glass-amber {
+  background: rgba(18, 14, 10, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  box-shadow: 0 0 24px rgba(245, 158, 11, 0.12), inset 0 0 12px rgba(245, 158, 11, 0.04);
+}
+
+.vision-glass {
+  background: rgba(9, 14, 26, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(40, 60, 95, 0.4);
+}
+
+.vision-glass-glow {
+  background: rgba(14, 10, 20, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(225, 29, 72, 0.35);
+  box-shadow: 0 0 24px rgba(225, 29, 72, 0.12), inset 0 0 12px rgba(225, 29, 72, 0.04);
+}
+
+.vision-amber-glow {
+  background: rgba(18, 14, 10, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  box-shadow: 0 0 24px rgba(245, 158, 11, 0.12), inset 0 0 12px rgba(245, 158, 11, 0.04);
+}
+
+.core-scanline {
+  position: relative;
+  overflow: hidden;
+}
+.core-scanline::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(225, 29, 72, 0.4), transparent);
+  animation: core-scan 5s linear infinite;
+  pointer-events: none;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-core-pulse,
+  .animate-core-orbit,
+  .animate-core-orbit-reverse,
+  .animate-core-orbit-fast,
+  .animate-mind-stone,
+  .animate-neural-orbit,
+  .animate-neural-orbit-reverse,
+  .core-scanline::after {
+    animation: none !important;
+  }
+}
